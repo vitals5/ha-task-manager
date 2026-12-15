@@ -2101,7 +2101,8 @@ class TaskManagerStorage:
                         continue
                     try:
                         items = await async_read_external_tasks(self.hass, e_id)
-                        self.data.external_tasks_cache[e_id] = items
+                        if items is not None:
+                            self.data.external_tasks_cache[e_id] = items
                     except Exception as err:
                         _LOGGER.error("Error syncing provider %s: %s", e_id, err)
                 async_dispatcher_send(self.hass, SIGNAL_TASK_MANAGER_UPDATED)

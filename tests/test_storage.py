@@ -951,6 +951,34 @@ class TestTaskManagerStorageAsync(unittest.IsolatedAsyncioTestCase):
         finally:
             storage_mod.async_read_external_tasks = orig_read
 
+    async def test_async_sync_providers_preserves_cache_when_unavailable(self):
+        """Unavailable/missing providers returning None must not clear cached external tasks."""
+        hass = MagicMock()
+        storage = TaskManagerStorage(hass)
+        storage.data.add_provider("todo.ms365", "Microsoft ToDo", "ms365_todo")
+        cached = [
+            {
+                "uid": "ms_1",
+                "title": "Existing Cached Task",
+                "description": "",
+                "status": "pending",
+                "due_date": None,
+                "due_time": None,
+            }
+        ]
+        storage.data.external_tasks_cache["todo.ms365"] = list(cached)
+
+        orig_read = storage_mod.async_read_external_tasks
+        async def mock_read_none(_hass, _eid):
+            return None
+        storage_mod.async_read_external_tasks = mock_read_none
+
+        try:
+            await storage.async_sync_providers()
+            self.assertEqual(storage.data.external_tasks_cache["todo.ms365"], cached)
+        finally:
+            storage_mod.async_read_external_tasks = orig_read
+
     def test_repeat_every_weekday(self):
         """Test repeat_every_weekday schedule calculation."""
         res = calculate_next_due_date("2026-09-26", {

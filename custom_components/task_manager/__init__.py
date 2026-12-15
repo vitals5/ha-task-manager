@@ -49,11 +49,34 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Set up platforms (binary_sensor, calendar, sensor, todo)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
-    # Sync external provider tasks
-    try:
-        await storage.async_sync_providers()
-    except Exception as err:
-        _LOGGER.warning("Could not initially sync providers: %s", err)
+    # Sync external provider tasks (defer until HA has finished starting so external todo integrations are loaded)
+    async def _async_initial_provider_sync() -> None:
+        try:
+            await storage.async_sync_providers()
+        except Exception as err:
+            _LOGGER.warning("Could not initially sync providers: %s", err)
+
+    if getattr(hass, "is_running", True):
+        await _async_initial_provider_sync()
+    else:
+        unsub_start: Any = None
+
+        @callback
+        def _on_ha_started_sync(_event: Any) -> None:
+            nonlocal unsub_start
+            unsub_start = None
+            hass.async_create_task(_async_initial_provider_sync())
+
+        unsub_start = hass.bus.async_listen_once(
+            EVENT_HOMEASSISTANT_STARTED, _on_ha_started_sync
+        )
+
+        @callback
+        def _cancel_start_sync() -> None:
+            if unsub_start is not None:
+                unsub_start()
+
+        entry.async_on_unload(_cancel_start_sync)
 
     # Initial sync of external entities linked to Things
     things_updated = False
@@ -172,7 +195,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if entity_id.startswith("todo.") and not entity_id.startswith(f"todo.{DOMAIN}"):
             provider_ids = {p.get("entity_id") for p in storage.data.providers}
             if entity_id in provider_ids:
-                hass.async_create_task(storage.async_sync_providers())
+                new_state = event.data.get("new_state")
+                if (
+                    getattr(hass, "is_running", True)
+                    and new_state is not None
+                    and getattr(new_state, "state", None) not in (None, "unavailable", "unknown")
+                ):
+                    hass.async_create_task(storage.async_sync_providers())
                 return
 
         # 2. Linked numeric entities for Things
@@ -219,7 +248,7 @@ async def _async_setup_frontend(hass: HomeAssistant) -> None:
     else:
         hass.http.register_static_path(URL_BASE, FRONTEND_DIR, cache_headers=False)
 
-    version_str = "1.0.38"
+    version_str = "1.0.39"
     try:
         card_file = os.path.join(FRONTEND_DIR, "task-manager-card.js")
         if os.path.exists(card_file):
@@ -276,7 +305,7 @@ async def _async_setup_frontend(hass: HomeAssistant) -> None:
             hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _on_ha_started)
 
     # 3. Register custom sidebar panel
-    panel_version = "1.0.38"
+    panel_version = "1.0.39"
     try:
         js_file = os.path.join(FRONTEND_DIR, "task-manager-panel.js")
         if os.path.exists(js_file):

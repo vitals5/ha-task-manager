@@ -172,8 +172,18 @@ def async_get_available_todo_entities(hass: HomeAssistant, our_domain: str = "ta
     return result
 
 
-async def async_read_external_tasks(hass: HomeAssistant, entity_id: str) -> list[dict[str, Any]]:
+async def async_read_external_tasks(hass: HomeAssistant, entity_id: str) -> list[dict[str, Any]] | None:
     """Read tasks from an external Home Assistant todo entity."""
+    if hass and hasattr(hass, "states"):
+        state = hass.states.get(entity_id)
+        if state is None or getattr(state, "state", None) in (None, "unavailable", "unknown"):
+            _LOGGER.debug(
+                "Skipping external todo entity %s: missing or not available (state=%s)",
+                entity_id,
+                getattr(state, "state", None) if state is not None else None,
+            )
+            return None
+
     tasks: list[dict[str, Any]] = []
 
     # Method 1: Call Home Assistant todo.get_items service (fetches both needs_action and completed)

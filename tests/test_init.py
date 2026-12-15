@@ -28,6 +28,7 @@ if "homeassistant.core" in sys.modules:
 
 ha_const_mock = MagicMock()
 ha_const_mock.EVENT_STATE_CHANGED = "state_changed"
+ha_const_mock.EVENT_HOMEASSISTANT_STARTED = "homeassistant_started"
 ha_mock.const = ha_const_mock
 
 sys.modules.setdefault("homeassistant", ha_mock)
@@ -180,6 +181,191 @@ class TestTaskManagerInit(unittest.IsolatedAsyncioTestCase):
         hass.async_create_task.assert_called()
         for call in hass.async_create_task.call_args_list:
             call[0][0].close()
+
+    async def test_initial_provider_sync_deferred_until_ha_started(self):
+        """Test initial provider sync waits for EVENT_HOMEASSISTANT_STARTED when HA is starting."""
+        hass = MagicMock()
+        hass.is_running = False
+        hass.data = {}
+        hass.config_entries = MagicMock()
+        hass.config_entries.async_forward_entry_setups = AsyncMock(return_value=True)
+        hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
+        hass.states = MagicMock()
+        hass.states.get.return_value = None
+
+        once_listeners = []
+        def mock_listen_once(event_type, cb):
+            unsub = MagicMock()
+            once_listeners.append((event_type, cb, unsub))
+            return unsub
+
+        hass.bus = MagicMock()
+        hass.bus.async_listen = MagicMock(return_value=MagicMock())
+        hass.bus.async_listen_once = mock_listen_once
+        hass.http = MagicMock()
+        hass.http.async_register_static_paths = AsyncMock(return_value=None)
+
+        created_tasks = []
+        def mock_create_task(coro):
+            t = asyncio.create_task(coro)
+            created_tasks.append(t)
+            return t
+        hass.async_create_task = mock_create_task
+
+        unload_callbacks = []
+        entry = MagicMock()
+        entry.entry_id = "test_entry_deferred"
+        entry.async_on_unload = MagicMock(side_effect=lambda cb: unload_callbacks.append(cb))
+
+        sync_mock = AsyncMock()
+        with patch.object(task_manager.TaskManagerStorage, "async_load", AsyncMock()):
+            with patch.object(task_manager.TaskManagerStorage, "async_sync_providers", sync_mock):
+                with patch("task_manager.panel_custom.async_register_panel", AsyncMock()):
+                    with patch("task_manager._async_setup_blueprints", AsyncMock()):
+                        result = await task_manager.async_setup_entry(hass, entry)
+                        self.assertTrue(result)
+                        sync_mock.assert_not_awaited()
+
+                        started_sync_listeners = [
+                            (cb, unsub)
+                            for ev, cb, unsub in once_listeners
+                            if ev == "homeassistant_started" and not asyncio.iscoroutinefunction(cb)
+                        ]
+                        self.assertEqual(len(started_sync_listeners), 1)
+                        sync_cb, sync_unsub = started_sync_listeners[0]
+
+                        hass.is_running = True
+                        sync_cb(MagicMock())
+                        if created_tasks:
+                            await asyncio.gather(*created_tasks)
+                        sync_mock.assert_awaited_once()
+
+                        # Unloading after EVENT_HOMEASSISTANT_STARTED must not invoke already-fired unsub
+                        for cb in unload_callbacks:
+                            cb()
+                        sync_unsub.assert_not_called()
+
+                        await task_manager.async_unload_entry(hass, entry)
+
+    async def test_initial_provider_sync_cancelled_on_unload_before_ha_started(self):
+        """Test deferred provider sync listener is cancelled cleanly if unloaded before HA starts."""
+        hass = MagicMock()
+        hass.is_running = False
+        hass.data = {}
+        hass.config_entries = MagicMock()
+        hass.config_entries.async_forward_entry_setups = AsyncMock(return_value=True)
+        hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
+        hass.states = MagicMock()
+        hass.states.get.return_value = None
+
+        once_listeners = []
+        def mock_listen_once(event_type, cb):
+            unsub = MagicMock()
+            once_listeners.append((event_type, cb, unsub))
+            return unsub
+
+        hass.bus = MagicMock()
+        hass.bus.async_listen = MagicMock(return_value=MagicMock())
+        hass.bus.async_listen_once = mock_listen_once
+        hass.http = MagicMock()
+        hass.http.async_register_static_paths = AsyncMock(return_value=None)
+        hass.async_create_task = MagicMock()
+
+        unload_callbacks = []
+        entry = MagicMock()
+        entry.entry_id = "test_entry_cancel"
+        entry.async_on_unload = MagicMock(side_effect=lambda cb: unload_callbacks.append(cb))
+
+        sync_mock = AsyncMock()
+        with patch.object(task_manager.TaskManagerStorage, "async_load", AsyncMock()):
+            with patch.object(task_manager.TaskManagerStorage, "async_sync_providers", sync_mock):
+                with patch("task_manager.panel_custom.async_register_panel", AsyncMock()):
+                    with patch("task_manager._async_setup_blueprints", AsyncMock()):
+                        await task_manager.async_setup_entry(hass, entry)
+                        sync_mock.assert_not_awaited()
+
+                        started_sync_listeners = [
+                            unsub
+                            for ev, cb, unsub in once_listeners
+                            if ev == "homeassistant_started" and not asyncio.iscoroutinefunction(cb)
+                        ]
+                        self.assertEqual(len(started_sync_listeners), 1)
+                        sync_unsub = started_sync_listeners[0]
+
+                        for cb in unload_callbacks:
+                            cb()
+                        sync_unsub.assert_called_once()
+                        await task_manager.async_unload_entry(hass, entry)
+
+    async def test_state_change_todo_provider_guards(self):
+        """Test todo provider state-change listener skips unavailable/startup states."""
+        hass = MagicMock()
+        hass.is_running = True
+        hass.data = {}
+        hass.config_entries = MagicMock()
+        hass.config_entries.async_forward_entry_setups = AsyncMock(return_value=True)
+        hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
+        hass.states = MagicMock()
+        hass.states.get.return_value = None
+
+        listeners = {}
+        def mock_listen(event_type, callback):
+            listeners[event_type] = callback
+            return MagicMock()
+
+        hass.bus = MagicMock()
+        hass.bus.async_listen = mock_listen
+        hass.http = MagicMock()
+        hass.http.async_register_static_paths = AsyncMock(return_value=None)
+        hass.async_create_task = MagicMock()
+
+        entry = MagicMock()
+        entry.entry_id = "test_entry_guards"
+        entry.async_on_unload = MagicMock()
+
+        with patch.object(task_manager.TaskManagerStorage, "async_load", AsyncMock()):
+            with patch.object(task_manager.TaskManagerStorage, "async_sync_providers", AsyncMock()):
+                with patch("task_manager.panel_custom.async_register_panel", AsyncMock()):
+                    with patch("task_manager._async_setup_blueprints", AsyncMock()):
+                        await task_manager.async_setup_entry(hass, entry)
+
+        storage = hass.data["task_manager"]["test_entry_guards"]
+        storage.data.add_provider("todo.windows_vital_vs_net_de_aufgaben", "Aufgaben", "ms365_todo")
+        # Close any coroutines created during setup (e.g. Lovelace resource task)
+        for call in hass.async_create_task.call_args_list:
+            if asyncio.iscoroutine(call[0][0]):
+                call[0][0].close()
+        hass.async_create_task.reset_mock()
+
+        from homeassistant.const import EVENT_STATE_CHANGED
+        cb = listeners.get(EVENT_STATE_CHANGED)
+        self.assertIsNotNone(cb)
+
+        def make_ev(new_state):
+            ev = MagicMock()
+            ev.data = {"entity_id": "todo.windows_vital_vs_net_de_aufgaben", "new_state": new_state}
+            return ev
+
+        # 1. Ignored while HA is not yet running
+        hass.is_running = False
+        cb(make_ev(MagicMock(state="3")))
+        hass.async_create_task.assert_not_called()
+
+        # 2. Ignored when new_state is None / unavailable / unknown
+        hass.is_running = True
+        cb(make_ev(None))
+        cb(make_ev(MagicMock(state="unavailable")))
+        cb(make_ev(MagicMock(state="unknown")))
+        hass.async_create_task.assert_not_called()
+
+        # 3. Syncs when HA is running and entity state is valid
+        cb(make_ev(MagicMock(state="3")))
+        hass.async_create_task.assert_called_once()
+        for call in hass.async_create_task.call_args_list:
+            if asyncio.iscoroutine(call[0][0]):
+                call[0][0].close()
+
+        await task_manager.async_unload_entry(hass, entry)
 
     async def test_ws_get_ha_numeric_entities_and_scripts(self):
         """Test ws_get_ha_numeric_entities and ws_get_ha_scripts return valid entities."""

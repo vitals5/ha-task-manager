@@ -44,6 +44,7 @@ providers_spec.loader.exec_module(providers_mod)
 
 detect_provider_type = providers_mod.detect_provider_type
 async_get_available_todo_entities = providers_mod.async_get_available_todo_entities
+async_read_external_tasks = providers_mod.async_read_external_tasks
 
 
 class TestTaskManagerProviders(unittest.TestCase):
@@ -105,6 +106,63 @@ class TestTaskManagerProviders(unittest.TestCase):
         self.assertNotIn("todo.task_manager_shared", entity_ids)
         self.assertNotIn("todo.task_manager_user_1", entity_ids)
         self.assertIn("todo.household_shopping", entity_ids)
+
+
+class TestAsyncReadExternalTasks(unittest.IsolatedAsyncioTestCase):
+    """Test availability guards in async_read_external_tasks."""
+
+    async def test_skips_when_entity_missing(self):
+        """Missing entity state should return None without calling todo.get_items."""
+        hass = MagicMock()
+        hass.states.get.return_value = None
+        hass.services.async_call = AsyncMock()
+        hass.data = {}
+
+        res = await async_read_external_tasks(hass, "todo.missing")
+        self.assertIsNone(res)
+        hass.services.async_call.assert_not_awaited()
+
+    async def test_skips_when_entity_unavailable(self):
+        """Unavailable entity state should return None without calling todo.get_items."""
+        hass = MagicMock()
+        hass.states.get.return_value = MagicMock(state="unavailable")
+        hass.services.async_call = AsyncMock()
+        hass.data = {}
+
+        res = await async_read_external_tasks(hass, "todo.ms365")
+        self.assertIsNone(res)
+        hass.services.async_call.assert_not_awaited()
+
+    async def test_skips_when_entity_unknown(self):
+        """Unknown entity state should return None without calling todo.get_items."""
+        hass = MagicMock()
+        hass.states.get.return_value = MagicMock(state="unknown")
+        hass.services.async_call = AsyncMock()
+        hass.data = {}
+
+        res = await async_read_external_tasks(hass, "todo.ms365")
+        self.assertIsNone(res)
+        hass.services.async_call.assert_not_awaited()
+
+    async def test_reads_when_entity_available(self):
+        """Available entity state should invoke todo.get_items and parse tasks."""
+        hass = MagicMock()
+        hass.states.get.return_value = MagicMock(state="2")
+        hass.services.async_call = AsyncMock(
+            return_value={
+                "todo.work": {
+                    "items": [
+                        {"uid": "1", "summary": "Buy milk", "status": "needs_action"}
+                    ]
+                }
+            }
+        )
+
+        res = await async_read_external_tasks(hass, "todo.work")
+        hass.services.async_call.assert_awaited_once()
+        self.assertEqual(len(res), 1)
+        self.assertEqual(res[0]["uid"], "1")
+        self.assertEqual(res[0]["title"], "Buy milk")
 
 
 if __name__ == "__main__":
