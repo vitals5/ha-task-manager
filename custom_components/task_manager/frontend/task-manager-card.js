@@ -3,7 +3,7 @@
  * Type: custom:task-manager-card
  */
 
-const CARD_VERSION = "1.0.39";
+const CARD_VERSION = "1.0.40";
 
 const CARD_I18N = {
   en: {
