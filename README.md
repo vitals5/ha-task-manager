@@ -5,11 +5,11 @@
 <h1 align="center">Task Manager for Home Assistant</h1>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=vitals5&repository=ha-task-manager&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open your Home Assistant instance and open a repository inside the Home Assistant Community Store."></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=vitals5&repository=ha-task-manager&category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open your Home Assistant instance and open a repository in the Marketplace."></a>
 </p>
 
 <p align="center">
-  <a href="https://hacs.xyz/"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+  <a href="https://www.home-assistant.io/integrations/marketplace/"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg" alt="Home Assistant Marketplace Custom"></a>
   <a href="https://github.com/vitals5/ha-task-manager/releases"><img src="https://img.shields.io/github/v/release/vitals5/ha-task-manager?color=blue" alt="GitHub Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2024.1%2B-blue.svg" alt="Home Assistant"></a>
@@ -191,22 +191,25 @@ Task Manager automatically exposes native Home Assistant entities:
 
 ## 🚀 Installation
 
-### Method 1: Installation via HACS (Recommended)
+### Method 1: Installation via Home Assistant Marketplace (Recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=vitals5&repository=ha-task-manager&category=integration)
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vitals5&repository=ha-task-manager&category=integration)
 
-**One-Click Install:** Click the badge above to add and open the repository directly inside Home Assistant!
+**One-Click Install:** Click the badge above to open and add the repository directly inside the Home Assistant Marketplace!
 
-**Manual HACS Steps:**
-1. In Home Assistant, open **HACS** > **Integrations**.
-2. Click the three dots `⋮` in the top right corner and choose **Custom repositories**.
-3. Paste the repository URL:
+**Manual Marketplace Steps (Home Assistant 2026.11+):**
+1. In Home Assistant, go to **Settings** > **Marketplace**.
+2. In the upper-right corner, select **Add from link**. *(Adding a custom repository requires connecting your GitHub account—the Marketplace will prompt you via GitHub device sign-in if you have not connected it yet.)*
+3. Under **GitHub link**, enter the repository URL:
    ```text
    https://github.com/vitals5/ha-task-manager
    ```
-4. Select **Integration** as the Category and click **Add**.
-5. Find **Task Manager** in the list and click **Download**.
-6. Restart Home Assistant.
+4. Select **Add** *(if prompted to select a content type, choose **Integration** and select **Add** again)*.
+5. Select **Task Manager** in the list to open its page and click **Install**.
+6. Follow the setup prompt—or restart Home Assistant if requested and add **Task Manager** under **Settings** > **Devices & services**.
+
+> [!NOTE]
+> **Using Home Assistant older than 2026.11?** You can still install Task Manager via legacy **HACS**: open **HACS** > **⋮** > **Custom repositories**, add `https://github.com/vitals5/ha-task-manager` as category **Integration**, download **Task Manager**, and restart Home Assistant.
 
 ### Method 2: Manual Installation
 
