@@ -902,6 +902,9 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       lastDoneDate: "Dernière date de complétion",
       advancedOptions: "Options avancées",
       parts: "Pièces & Consommables",
+      completionHistory: "Réalisations",
+      noCompletions: "Aucune réalisation enregistrée.",
+      allHistoryTasks: "Toutes les tâches",
       addPart: "Nouvelle pièce",
       editPart: "Modifier la pièce",
       deletePart: "Supprimer la pièce",
@@ -1227,6 +1230,9 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       lastDoneDate: "Última fecha completada",
       advancedOptions: "Opciones avanzadas",
       parts: "Repuestos y consumibles",
+      completionHistory: "Completadas",
+      noCompletions: "No hay finalizaciones registradas.",
+      allHistoryTasks: "Todas las tareas",
       addPart: "Nuevo repuesto",
       editPart: "Editar repuesto",
       deletePart: "Eliminar repuesto",
@@ -1552,6 +1558,9 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       lastDoneDate: "Ultima data completata",
       advancedOptions: "Opzioni avanzate",
       parts: "Ricambi e scorte",
+      completionHistory: "Completamenti",
+      noCompletions: "Nessun completamento registrato.",
+      allHistoryTasks: "Tutte le attività",
       addPart: "Nuovo ricambio",
       editPart: "Modifica ricambio",
       deletePart: "Elimina ricambio",
@@ -1877,6 +1886,9 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       lastDoneDate: "Laatst voltooide datum",
       advancedOptions: "Geavanceerde opties",
       parts: "Onderdelen & Voorraad",
+      completionHistory: "Voltooiingen",
+      noCompletions: "Geen voltooiingen geregistreerd.",
+      allHistoryTasks: "Alle taken",
       addPart: "Nieuw onderdeel",
       editPart: "Onderdeel bewerken",
       deletePart: "Onderdeel verwijderen",
@@ -2202,6 +2214,9 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       lastDoneDate: "Data ostatniego ukończenia",
       advancedOptions: "Opcje zaawansowane",
       parts: "Części i materiały",
+      completionHistory: "Ukończenia",
+      noCompletions: "Brak zarejestrowanych ukończeń.",
+      allHistoryTasks: "Wszystkie zadania",
       addPart: "Nowa część",
       editPart: "Edytuj część",
       deletePart: "Usuń część",
@@ -2543,7 +2558,9 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
             this._tabletMode = true;
           }
           if (!this._activeUser && this._data.users && this._data.users.length > 0) {
-            this._activeUser = this._data.users[0].id;
+            const haUserId = this._hass?.user?.id;
+            const linked = haUserId ? this._data.users.find(u => u.ha_user_id === haUserId) : null;
+            this._activeUser = linked ? linked.id : this._data.users[0].id;
           }
           this._render();
           await this._handleUrlParameters();
@@ -3185,7 +3202,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       const modal = { type: "user", user: user || this._getNewUserTemplate() };
       this._modalState = modal;
       this._render();
-      if (!this._hass.user?.is_admin) return;
+      if (!this._hass?.user?.is_admin) return;
 
       try {
         const accounts = await this._hass.callWS({ type: "config/auth/list" });
@@ -5191,7 +5208,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
     }
 
     _renderCompletionHistory() {
-      const tasks = [...this._data.tasks].sort((a, b) => a.title.localeCompare(b.title, this.lang));
+      const tasks = [...this._data.tasks].sort((a, b) => (a.title || "").localeCompare(b.title || "", this.lang));
       const selected = tasks.find(task => task.id === this._historyTaskId);
       const entries = (selected ? [selected] : tasks).flatMap(task =>
         (task.history || []).map(entry => ({
@@ -7262,7 +7279,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
               <input type="color" id="m-user-color" value="${user.color || "#3b82f6"}" style="width:60px; height:36px; border:none; border-radius:6px; cursor:pointer;">
             </div>
 
-            ${this._hass.user?.is_admin ? `
+            ${this._hass?.user?.is_admin ? `
               <div class="form-group" id="m-user-account-field">${this._renderUserAccountField()}</div>
             ` : ""}
 
