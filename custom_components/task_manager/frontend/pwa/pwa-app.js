@@ -1323,7 +1323,6 @@ function bootstrapPwa() {
 
     const panel = document.createElement("task-manager-panel");
     panel.setAttribute("standalone-pwa", "");
-    panel.style.display = "block";
     panel.style.width = "100%";
     panel.style.height = "100%";
 

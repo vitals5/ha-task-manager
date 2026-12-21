@@ -252,7 +252,7 @@ async def _async_setup_frontend(hass: HomeAssistant) -> None:
     from .pwa import async_register_pwa_views
     async_register_pwa_views(hass)
 
-    version_str = "1.1.2"
+    version_str = "1.1.3"
     try:
         card_file = os.path.join(FRONTEND_DIR, "task-manager-card.js")
         if os.path.exists(card_file):
@@ -309,7 +309,7 @@ async def _async_setup_frontend(hass: HomeAssistant) -> None:
             hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _on_ha_started)
 
     # 3. Register custom sidebar panel
-    panel_version = "1.1.2"
+    panel_version = "1.1.3"
     try:
         js_file = os.path.join(FRONTEND_DIR, "task-manager-panel.js")
         if os.path.exists(js_file):

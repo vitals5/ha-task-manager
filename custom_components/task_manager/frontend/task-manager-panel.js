@@ -4059,6 +4059,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
           /* Tab navigation */
           .nav-tabs {
             display: flex;
+            flex-shrink: 0;
             gap: 6px;
             padding: 10px 24px;
             background: var(--card-background-color, #ffffff);
@@ -4107,8 +4108,11 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
           /* Main body */
           .content-area {
             flex: 1;
+            min-height: 0;
             overflow-y: auto;
             overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
             padding: 20px 24px;
             width: 100%;
             max-width: 100%;
@@ -5151,7 +5155,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
 
             .content-area {
               padding: 12px 10px;
-              padding-bottom: 90px;
+              padding-bottom: max(90px, calc(90px + env(safe-area-inset-bottom)));
               width: 100%;
               max-width: 100%;
               min-width: 0;

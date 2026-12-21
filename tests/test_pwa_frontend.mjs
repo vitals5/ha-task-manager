@@ -431,4 +431,24 @@ describe("TaskManagerPanel per-device startup preferences", () => {
       startupFilterAssignee: "all",
     });
   });
+
+  it("preserves flex column scroll container layout in standalone PWA", () => {
+    const pwaAppSource = readFileSync(
+      new URL("../custom_components/task_manager/frontend/pwa/pwa-app.js", import.meta.url),
+      "utf-8",
+    );
+    assert.doesNotMatch(
+      pwaAppSource,
+      /panel\.style\.display\s*=\s*["']block["']/,
+      "pwa-app.js must not override :host { display: flex } with inline display: block",
+    );
+
+    const navTabsMatch = panelSource.match(/\.nav-tabs\s*\{[^}]*\}/);
+    assert.ok(navTabsMatch, "Missing .nav-tabs CSS block");
+    assert.match(navTabsMatch[0], /flex-shrink:\s*0\s*;/);
+
+    const contentAreaMatch = panelSource.match(/\.content-area\s*\{[^}]*\}/);
+    assert.ok(contentAreaMatch, "Missing .content-area CSS block");
+    assert.match(contentAreaMatch[0], /min-height:\s*0\s*;/);
+  });
 });
