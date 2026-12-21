@@ -1,4 +1,4 @@
-const CACHE_NAME = "task-manager-pwa-v1.1.0";
+const CACHE_NAME = "task-manager-pwa-v1.1.1";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

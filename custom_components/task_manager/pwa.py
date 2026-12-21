@@ -1,6 +1,7 @@
 """Standalone PWA hosting and zero-config OAuth2 CORS proxy for Task Manager."""
 from __future__ import annotations
 
+import importlib
 import mimetypes
 from pathlib import Path
 from typing import Any
@@ -205,6 +206,19 @@ def _find_ha_token_handler(app: Any) -> Any:
     return None
 
 
+def _wrap_view_handler(hass: HomeAssistant, view: HomeAssistantView, handler: Any) -> Any:
+    """Wrap a view method with HA's request_handler_factory across HA versions."""
+    for mod_name in ("homeassistant.helpers.http", "homeassistant.components.http.view"):
+        try:
+            mod = importlib.import_module(mod_name)
+        except (ImportError, ModuleNotFoundError):
+            continue
+        factory = getattr(mod, "request_handler_factory", None)
+        if callable(factory):
+            return factory(hass, view, handler)
+    return handler
+
+
 class TaskManagerOAuthTokenView(HomeAssistantView):
     """Zero-config CORS proxy delegating OAuth2 token requests to HA's /auth/token."""
 
@@ -260,6 +274,23 @@ class TaskManagerOAuthTokenView(HomeAssistantView):
             raise
         _apply_cors_headers(resp.headers, origin)
         return resp
+
+    def register(self, hass: HomeAssistant, app: Any, router: Any) -> list[Any]:
+        """Register POST and OPTIONS routes with custom strict CORS handling.
+
+        Bypasses Home Assistant's aiohttp_cors auto-wrapper because this view
+        explicitly handles OPTIONS preflight and strict Origin validation for
+        official PWA origins; letting aiohttp_cors attach its own OPTIONS
+        preflight handler raises ValueError when http.cors_allowed_origins is set.
+        """
+        routes: list[Any] = []
+        for method in ("post", "options"):
+            handler = getattr(self, method, None)
+            if not handler:
+                continue
+            wrapped = _wrap_view_handler(hass, self, handler)
+            routes.append(router.add_route(method, self.url, wrapped))
+        return routes
 
 
 def async_register_pwa_views(hass: HomeAssistant) -> None:

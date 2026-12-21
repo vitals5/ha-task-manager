@@ -384,6 +384,66 @@ class TestTaskManagerPwaAssetsAndViews(unittest.TestCase):
 
         asyncio.run(_run())
 
+    def test_oauth_token_view_register_bypasses_aiohttp_cors(self):
+        """Ensure TaskManagerOAuthTokenView.register avoids aiohttp_cors OPTIONS collision."""
+        view = PWA_MOD.TaskManagerOAuthTokenView()
+        hass = MagicMock()
+        added: list[tuple[str, str, object]] = []
+        wrapped_calls: list[tuple[object, object, object]] = []
+
+        def _fake_factory(h, v, fn):
+            sentinel = ("wrapped", fn)
+            wrapped_calls.append((h, v, fn))
+            return sentinel
+
+        def _trap_allow_cors(_route):
+            raise AssertionError("aiohttp_cors must not wrap TaskManagerOAuthTokenView")
+
+        app = {
+            "allow_all_cors": _trap_allow_cors,
+            "allow_configured_cors": _trap_allow_cors,
+        }
+
+        class _FakeRouter:
+            def add_route(self, method, url, handler):
+                added.append((method, url, handler))
+                return SimpleNamespace(method=method, url=url, handler=handler)
+
+        fake_ha = sys.modules.get("homeassistant") or types.ModuleType("homeassistant")
+        fake_helpers = types.ModuleType("homeassistant.helpers")
+        fake_helpers.__path__ = []
+        fake_helpers_http = types.ModuleType("homeassistant.helpers.http")
+        fake_helpers_http.request_handler_factory = _fake_factory
+
+        saved = {
+            name: sys.modules.get(name)
+            for name in ("homeassistant", "homeassistant.helpers", "homeassistant.helpers.http")
+        }
+        try:
+            sys.modules["homeassistant"] = fake_ha
+            sys.modules["homeassistant.helpers"] = fake_helpers
+            sys.modules["homeassistant.helpers.http"] = fake_helpers_http
+
+            routes = view.register(hass, app, _FakeRouter())
+        finally:
+            for name, prev in saved.items():
+                if prev is None:
+                    sys.modules.pop(name, None)
+                else:
+                    sys.modules[name] = prev
+
+        self.assertEqual(len(routes), 2)
+        self.assertEqual(
+            [(m, u) for m, u, _ in added],
+            [
+                ("post", "/task-manager-app/oauth/token"),
+                ("options", "/task-manager-app/oauth/token"),
+            ],
+        )
+        self.assertEqual(len(wrapped_calls), 2)
+        self.assertEqual(added[0][2], ("wrapped", view.post))
+        self.assertEqual(added[1][2], ("wrapped", view.options))
+
     def test_async_register_pwa_views_ordering_and_idempotency(self):
         hass = MagicMock()
         hass.data = {}
