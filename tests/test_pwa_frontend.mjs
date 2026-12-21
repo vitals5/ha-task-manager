@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it, beforeEach } from "node:test";
+import vm from "node:vm";
 
 // Minimal in-memory Web Storage polyfill for Node test environment
 function createMemoryStorage() {
@@ -300,5 +302,133 @@ describe("HAWebSocketClient", () => {
     assert.equal(receivedEvents[0].data.entity_id, "sensor.task_manager_due");
     unsub();
     client.close();
+  });
+});
+
+describe("TaskManagerPanel per-device startup preferences", () => {
+  const panelSource = readFileSync(
+    new URL("../custom_components/task_manager/frontend/task-manager-panel.js", import.meta.url),
+    "utf-8",
+  );
+
+  function loadPanelClass(storage, origin = "https://taskmanager.vs-net.uk") {
+    let PanelClass = null;
+    class FakeHTMLElement {
+      attachShadow() {
+        return { innerHTML: "", getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] };
+      }
+      hasAttribute() {
+        return false;
+      }
+    }
+    const sandbox = {
+      console: { info() {}, warn() {}, error() {}, debug() {} },
+      window: {
+        location: { origin, pathname: "/", search: "", hash: "", href: `${origin}/` },
+        addEventListener() {},
+        removeEventListener() {},
+      },
+      document: {
+        createElement: () => ({ textContent: "", innerHTML: "" }),
+      },
+      navigator: { userAgent: "node-test" },
+      localStorage: storage,
+      HTMLElement: FakeHTMLElement,
+      customElements: {
+        define(name, cls) {
+          if (name === "task-manager-panel") PanelClass = cls;
+        },
+      },
+      setTimeout,
+      clearTimeout,
+      URLSearchParams,
+      URL,
+      Intl,
+    };
+    vm.runInNewContext(panelSource, sandbox);
+    assert.ok(PanelClass, "TaskManagerPanel should register");
+    return PanelClass;
+  }
+
+  it("includes all 7 device startup preference keys in all 7 languages", () => {
+    const requiredKeys = [
+      "deviceStartupPrefsTitle",
+      "deviceStartupPrefsDesc",
+      "deviceDefaultUserLabel",
+      "deviceDefaultUserAuto",
+      "deviceStartupFilterLabel",
+      "deviceStartupFilterActive",
+      "devicePrefsSavedToast",
+    ];
+    for (const lang of ["en", "de", "fr", "es", "it", "nl", "pl"]) {
+      const marker = new RegExp(`\\n    ${lang}: \\{[\\s\\S]*?\\n    \\},`);
+      const match = panelSource.match(marker);
+      assert.ok(match, `Missing I18N block for ${lang}`);
+      for (const key of requiredKeys) {
+        assert.match(match[0], new RegExp(`\\b${key}:\\s*"`), `Missing ${key} in ${lang}`);
+      }
+    }
+  });
+
+  it("persists remembered user, supports startup filter modes, cleans deleted users, and isolates origins", () => {
+    const storage = createMemoryStorage();
+    const PanelClass = loadPanelClass(storage);
+
+    const users = [
+      { id: "u_alice", name: "Alice", ha_user_id: "ha_alice" },
+      { id: "u_bob", name: "Bob", ha_user_id: "ha_bob" },
+    ];
+
+    // 1. No saved prefs -> falls back to HA-linked user and filter "all"
+    const p1 = new PanelClass();
+    p1._pwaContext = { haBaseUrl: "https://ha-one.example.com" };
+    p1._hass = { user: { id: "ha_alice" } };
+    p1._data = { users };
+    p1._applyInitialDevicePrefs();
+    assert.equal(p1._activeUser, "u_alice");
+    assert.equal(p1._filterAssignee, "all");
+
+    // 2. Remember Bob + "__active__" filter on ha-one
+    p1._saveDevicePrefs({ activeUserId: "u_bob", startupFilterAssignee: "__active__" });
+    const p2 = new PanelClass();
+    p2._pwaContext = { haBaseUrl: "https://ha-one.example.com" };
+    p2._hass = { user: { id: "ha_alice" } };
+    p2._data = { users };
+    p2._applyInitialDevicePrefs();
+    assert.equal(p2._activeUser, "u_bob");
+    assert.equal(p2._filterAssignee, "u_bob");
+
+    // 3. Different HA origin is isolated
+    const pOther = new PanelClass();
+    pOther._pwaContext = { haBaseUrl: "https://ha-two.example.com" };
+    pOther._hass = { user: { id: "ha_alice" } };
+    pOther._data = { users };
+    pOther._applyInitialDevicePrefs();
+    assert.equal(pOther._activeUser, "u_alice");
+    assert.equal(pOther._filterAssignee, "all");
+
+    // 4. Explicit member startup filter applies
+    p2._saveDevicePrefs({ activeUserId: "u_bob", startupFilterAssignee: "u_alice" });
+    const pExplicit = new PanelClass();
+    pExplicit._pwaContext = { haBaseUrl: "https://ha-one.example.com" };
+    pExplicit._hass = { user: { id: "ha_alice" } };
+    pExplicit._data = { users };
+    pExplicit._applyInitialDevicePrefs();
+    assert.equal(pExplicit._activeUser, "u_bob");
+    assert.equal(pExplicit._filterAssignee, "u_alice");
+
+    // 5. Stale/deleted remembered user and filter fall back cleanly and scrub localStorage
+    p2._saveDevicePrefs({ activeUserId: "u_deleted", startupFilterAssignee: "u_deleted" });
+    const pStale = new PanelClass();
+    pStale._pwaContext = { haBaseUrl: "https://ha-one.example.com" };
+    pStale._hass = { user: { id: "ha_alice" } };
+    pStale._data = { users };
+    pStale._applyInitialDevicePrefs();
+    assert.equal(pStale._activeUser, "u_alice");
+    assert.equal(pStale._filterAssignee, "all");
+    assert.deepEqual({ ...pStale._loadDevicePrefs() }, {
+      activeUserId: "",
+      startupFilterAssignee: "all",
+    });
   });
 });

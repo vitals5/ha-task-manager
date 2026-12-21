@@ -370,6 +370,13 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       pwaInstallGenericHint: "Use the install icon in your browser's address bar (Edge / Chrome) to install Task Manager as an app.",
       pwaCoexistHint: "Home Assistant already installed as a PWA? If the address-bar install icon is hidden, use the browser menu (Edge: ⋯ → Apps → \"Install this site as an app\"; Chrome: ⋮ → \"Cast, save, and share\" → \"Install page as app\").",
       pwaRunningStandalone: "Running as an installed standalone app",
+      deviceStartupPrefsTitle: "This Device (Startup View)",
+      deviceStartupPrefsDesc: "Saved locally on this device / PWA instance only — does not affect other devices.",
+      deviceDefaultUserLabel: "Default member on startup",
+      deviceDefaultUserAuto: "Auto (Home Assistant account)",
+      deviceStartupFilterLabel: "Initial task filter on startup",
+      deviceStartupFilterActive: "Active member only",
+      devicePrefsSavedToast: "Device preference saved!",
     },
     de: {
       appName: "Task Manager",
@@ -721,6 +728,13 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       pwaInstallGenericHint: "Nutze das Installieren-Icon in der Adressleiste deines Browsers (Edge / Chrome), um Task Manager als App zu installieren.",
       pwaCoexistHint: "Home Assistant bereits als PWA installiert? Falls das Adressleisten-Icon fehlt, nutze das Browser-Menü (Edge: ⋯ → Apps → „Diese Website als App installieren“; Chrome: ⋮ → „Speichern und teilen“ → „Seite als App installieren“).",
       pwaRunningStandalone: "Läuft als installierte Standalone-App",
+      deviceStartupPrefsTitle: "Dieses Gerät (Startansicht)",
+      deviceStartupPrefsDesc: "Wird nur lokal auf diesem Gerät bzw. in dieser PWA-Instanz gespeichert — beeinflusst keine anderen Geräte.",
+      deviceDefaultUserLabel: "Standard-Mitglied beim Öffnen",
+      deviceDefaultUserAuto: "Automatisch (Home-Assistant-Konto)",
+      deviceStartupFilterLabel: "Aufgabenfilter beim Öffnen",
+      deviceStartupFilterActive: "Nur aktives Mitglied",
+      devicePrefsSavedToast: "Geräteeinstellung gespeichert!",
     },
     fr: {
       appName: "Task Manager",
@@ -1072,6 +1086,13 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       pwaInstallGenericHint: "Utilisez l’icône d’installation dans la barre d’adresse de votre navigateur (Edge / Chrome).",
       pwaCoexistHint: "Home Assistant est déjà installé en PWA ? Utilisez le menu du navigateur (Edge : ⋯ → Applications → Installer ; Chrome : ⋮ → Installer la page en tant qu’application).",
       pwaRunningStandalone: "Exécuté en tant qu’application autonome installée",
+      deviceStartupPrefsTitle: "Cet appareil (vue au démarrage)",
+      deviceStartupPrefsDesc: "Enregistré uniquement en local sur cet appareil / cette instance PWA — n’affecte pas les autres appareils.",
+      deviceDefaultUserLabel: "Membre par défaut au démarrage",
+      deviceDefaultUserAuto: "Automatique (compte Home Assistant)",
+      deviceStartupFilterLabel: "Filtre de tâches initial au démarrage",
+      deviceStartupFilterActive: "Membre actif uniquement",
+      devicePrefsSavedToast: "Préférence de l’appareil enregistrée !",
     },
     es: {
       appName: "Task Manager",
@@ -1423,6 +1444,13 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       pwaInstallGenericHint: "Usa el icono de instalación en la barra de direcciones del navegador (Edge / Chrome).",
       pwaCoexistHint: "¿Home Assistant ya está instalado como PWA? Usa el menú del navegador (Edge: ⋯ → Aplicaciones → Instalar; Chrome: ⋮ → Instalar página como aplicación).",
       pwaRunningStandalone: "Ejecutándose como aplicación independiente instalada",
+      deviceStartupPrefsTitle: "Este dispositivo (vista inicial)",
+      deviceStartupPrefsDesc: "Se guarda solo localmente en este dispositivo / instancia PWA — no afecta a otros dispositivos.",
+      deviceDefaultUserLabel: "Miembro predeterminado al abrir",
+      deviceDefaultUserAuto: "Automático (cuenta de Home Assistant)",
+      deviceStartupFilterLabel: "Filtro de tareas inicial al abrir",
+      deviceStartupFilterActive: "Solo miembro activo",
+      devicePrefsSavedToast: "¡Preferencia del dispositivo guardada!",
     },
     it: {
       appName: "Task Manager",
@@ -1774,6 +1802,13 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       pwaInstallGenericHint: "Usa l’icona di installazione nella barra degli indirizzi del browser (Edge / Chrome).",
       pwaCoexistHint: "Home Assistant già installato come PWA? Usa il menu del browser (Edge: ⋯ → App → Installa; Chrome: ⋮ → Installa pagina come app).",
       pwaRunningStandalone: "In esecuzione come app autonoma installata",
+      deviceStartupPrefsTitle: "Questo dispositivo (vista iniziale)",
+      deviceStartupPrefsDesc: "Salvato solo localmente su questo dispositivo / istanza PWA — non influisce sugli altri dispositivi.",
+      deviceDefaultUserLabel: "Membro predefinito all’avvio",
+      deviceDefaultUserAuto: "Automatico (account Home Assistant)",
+      deviceStartupFilterLabel: "Filtro attività iniziale all’avvio",
+      deviceStartupFilterActive: "Solo membro attivo",
+      devicePrefsSavedToast: "Preferenza dispositivo salvata!",
     },
     nl: {
       appName: "Task Manager",
@@ -2125,6 +2160,13 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       pwaInstallGenericHint: "Gebruik het installatie-icoon in de adresbalk van je browser (Edge / Chrome).",
       pwaCoexistHint: "Home Assistant al geïnstalleerd als PWA? Gebruik het browsermenu (Edge: ⋯ → Apps → Installeren; Chrome: ⋮ → Pagina installeren als app).",
       pwaRunningStandalone: "Draait als geïnstalleerde zelfstandige app",
+      deviceStartupPrefsTitle: "Dit apparaat (startweergave)",
+      deviceStartupPrefsDesc: "Alleen lokaal op dit apparaat / deze PWA-instantie opgeslagen — heeft geen invloed op andere apparaten.",
+      deviceDefaultUserLabel: "Standaardlid bij openen",
+      deviceDefaultUserAuto: "Automatisch (Home Assistant-account)",
+      deviceStartupFilterLabel: "Initieel takenfilter bij openen",
+      deviceStartupFilterActive: "Alleen actief lid",
+      devicePrefsSavedToast: "Apparaatvoorkeur opgeslagen!",
     },
     pl: {
       appName: "Task Manager",
@@ -2476,6 +2518,13 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       pwaInstallGenericHint: "Użyj ikony instalacji w pasku adresu przeglądarki (Edge / Chrome).",
       pwaCoexistHint: "Home Assistant jest już zainstalowany jako PWA? Użyj menu przeglądarki (Edge: ⋯ → Aplikacje → Zainstaluj; Chrome: ⋮ → Zainstaluj stronę jako aplikację).",
       pwaRunningStandalone: "Działa jako zainstalowana samodzielna aplikacja",
+      deviceStartupPrefsTitle: "To urządzenie (widok startowy)",
+      deviceStartupPrefsDesc: "Zapisywane wyłącznie lokalnie na tym urządzeniu / w tej instancji PWA — nie wpływa na inne urządzenia.",
+      deviceDefaultUserLabel: "Domyślny członek przy uruchomieniu",
+      deviceDefaultUserAuto: "Automatycznie (konto Home Assistant)",
+      deviceStartupFilterLabel: "Początkowy filtr zadań przy uruchomieniu",
+      deviceStartupFilterActive: "Tylko aktywny członek",
+      devicePrefsSavedToast: "Zapisano ustawienie urządzenia!",
     },
   };
 
@@ -2514,6 +2563,96 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       this._pendingTaskActions = new Set();
       this._expandedTaskId = null;
       this._pwaContext = null;
+      this._devicePrefsApplied = false;
+    }
+
+    _getDevicePrefsStorageKey() {
+      const rawOrigin =
+        (this._pwaContext && this._pwaContext.haBaseUrl) ||
+        (typeof window !== "undefined" ? window.location.origin : "") ||
+        "default";
+      const norm = String(rawOrigin).trim().replace(/\/+$/, "").toLowerCase();
+      return `task_manager_device_prefs_v1::${norm}`;
+    }
+
+    _loadDevicePrefs() {
+      const defaults = { activeUserId: "", startupFilterAssignee: "all" };
+      try {
+        if (typeof localStorage === "undefined") return defaults;
+        const raw = localStorage.getItem(this._getDevicePrefsStorageKey());
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return defaults;
+        return {
+          activeUserId: typeof parsed.activeUserId === "string" ? parsed.activeUserId : "",
+          startupFilterAssignee: typeof parsed.startupFilterAssignee === "string" && parsed.startupFilterAssignee
+            ? parsed.startupFilterAssignee
+            : "all",
+        };
+      } catch (e) {
+        return defaults;
+      }
+    }
+
+    _saveDevicePrefs(patch) {
+      try {
+        if (typeof localStorage === "undefined") return;
+        const current = this._loadDevicePrefs();
+        const next = { ...current, ...patch };
+        localStorage.setItem(this._getDevicePrefsStorageKey(), JSON.stringify(next));
+      } catch (e) {
+        // storage optional
+      }
+    }
+
+    _resolveAutoActiveUserId() {
+      const users = (this._data && Array.isArray(this._data.users)) ? this._data.users : [];
+      if (users.length === 0) return null;
+      const haUserId = this._hass?.user?.id;
+      const linked = haUserId ? users.find(u => u.ha_user_id === haUserId) : null;
+      return linked ? linked.id : users[0].id;
+    }
+
+    _applyInitialDevicePrefs() {
+      const users = (this._data && Array.isArray(this._data.users)) ? this._data.users : [];
+      if (users.length === 0) return;
+
+      if (!this._devicePrefsApplied) {
+        const prefs = this._loadDevicePrefs();
+        const cleanup = {};
+        let resolvedUser = null;
+
+        if (prefs.activeUserId) {
+          const remembered = users.find(u => u.id === prefs.activeUserId);
+          if (remembered) {
+            resolvedUser = remembered.id;
+          } else {
+            cleanup.activeUserId = "";
+          }
+        }
+        this._activeUser = resolvedUser || this._resolveAutoActiveUserId();
+
+        if (prefs.startupFilterAssignee === "__active__") {
+          this._filterAssignee = this._activeUser || "all";
+        } else if (prefs.startupFilterAssignee && prefs.startupFilterAssignee !== "all") {
+          const exists = users.some(u => u.id === prefs.startupFilterAssignee);
+          if (exists) {
+            this._filterAssignee = prefs.startupFilterAssignee;
+          } else {
+            this._filterAssignee = "all";
+            cleanup.startupFilterAssignee = "all";
+          }
+        } else {
+          this._filterAssignee = "all";
+        }
+
+        if (Object.keys(cleanup).length > 0) {
+          this._saveDevicePrefs(cleanup);
+        }
+        this._devicePrefsApplied = true;
+      } else if (!this._activeUser || !users.some(u => u.id === this._activeUser)) {
+        this._activeUser = this._resolveAutoActiveUserId();
+      }
     }
 
     get pwaContext() {
@@ -2731,11 +2870,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
           if (this._data.settings && this._data.settings.tablet_mount_mode && !this._tabletMode) {
             this._tabletMode = true;
           }
-          if (!this._activeUser && this._data.users && this._data.users.length > 0) {
-            const haUserId = this._hass?.user?.id;
-            const linked = haUserId ? this._data.users.find(u => u.ha_user_id === haUserId) : null;
-            this._activeUser = linked ? linked.id : this._data.users[0].id;
-          }
+          this._applyInitialDevicePrefs();
           this._render();
           await this._handleUrlParameters();
         }
@@ -3290,8 +3425,20 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
     async deleteUser(userId) {
       if (confirm(this.t("confirmDelete"))) {
         await this._callWS("task_manager/delete_user", { user_id: userId });
+        const prefs = this._loadDevicePrefs();
+        const cleanup = {};
+        if (prefs.activeUserId === userId) cleanup.activeUserId = "";
+        if (prefs.startupFilterAssignee === userId) cleanup.startupFilterAssignee = "all";
+        if (Object.keys(cleanup).length > 0) {
+          this._saveDevicePrefs(cleanup);
+        }
         if (this._activeUser === userId) {
-          this._activeUser = this._data.users[0] ? this._data.users[0].id : null;
+          this._activeUser = this._resolveAutoActiveUserId();
+        }
+        if (this._filterAssignee === userId) {
+          this._filterAssignee = "all";
+        } else if (prefs.startupFilterAssignee === "__active__") {
+          this._filterAssignee = this._activeUser || "all";
         }
       }
     }
@@ -6264,6 +6411,45 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       `;
     }
 
+    _renderDeviceStartupPrefsCard() {
+      const users = (this._data && Array.isArray(this._data.users)) ? this._data.users : [];
+      if (users.length === 0) return "";
+      const prefs = this._loadDevicePrefs();
+
+      return `
+        <!-- Per-Device Startup Preferences -->
+        <div style="background:var(--card-background-color, #ffffff); border-radius:14px; border:1px solid var(--ha-card-border-color, var(--divider-color, rgba(127,127,127,0.2))); padding:20px; display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <h3 style="margin:0 0 4px 0; font-size:16px;">👤 ${this.t("deviceStartupPrefsTitle")}</h3>
+            <p style="margin:0; font-size:12.5px; color:var(--secondary-text-color, #64748b); line-height:1.45;">
+              ${this.t("deviceStartupPrefsDesc")}
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:16px;">
+            <div class="form-group" style="flex:1 1 220px; max-width:320px; margin:0;">
+              <label class="form-label" for="pref-device-user">${this.t("deviceDefaultUserLabel")}</label>
+              <select class="select-input" id="pref-device-user">
+                <option value="" ${!prefs.activeUserId ? "selected" : ""}>${this.t("deviceDefaultUserAuto")}</option>
+                ${users.map(u => `
+                  <option value="${this._escape(u.id)}" ${prefs.activeUserId === u.id ? "selected" : ""}>${this._escape(u.name)}</option>
+                `).join("")}
+              </select>
+            </div>
+            <div class="form-group" style="flex:1 1 220px; max-width:320px; margin:0;">
+              <label class="form-label" for="pref-device-filter-assignee">${this.t("deviceStartupFilterLabel")}</label>
+              <select class="select-input" id="pref-device-filter-assignee">
+                <option value="all" ${prefs.startupFilterAssignee === "all" ? "selected" : ""}>${this.t("all")}</option>
+                <option value="__active__" ${prefs.startupFilterAssignee === "__active__" ? "selected" : ""}>${this.t("deviceStartupFilterActive")}</option>
+                ${users.map(u => `
+                  <option value="${this._escape(u.id)}" ${prefs.startupFilterAssignee === u.id ? "selected" : ""}>${this._escape(u.name)}</option>
+                `).join("")}
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     _renderSettingsView() {
       const s = this._data.settings || {};
       const isGamification = s.gamification_enabled !== false;
@@ -6271,6 +6457,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       return `
         <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
           ${this._renderPwaSettingsCard()}
+          ${this._renderDeviceStartupPrefsCard()}
           <!-- Members Management -->
           <div style="background:var(--card-background-color, #ffffff); border-radius:14px; border:1px solid var(--ha-card-border-color, var(--divider-color, rgba(127,127,127,0.2))); padding:20px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -7771,6 +7958,10 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       if (headerUserSelect) {
         headerUserSelect.addEventListener("change", (e) => {
           this._activeUser = e.target.value;
+          this._saveDevicePrefs({ activeUserId: this._activeUser });
+          if (this._loadDevicePrefs().startupFilterAssignee === "__active__") {
+            this._filterAssignee = this._activeUser || "all";
+          }
           this._render();
         });
       }
@@ -8166,6 +8357,36 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
           if (this._pwaContext && typeof this._pwaContext.logoutOAuth === "function") {
             await this._pwaContext.logoutOAuth();
           }
+        });
+      }
+
+      // Per-Device Startup Preferences
+      const prefDeviceUser = root.getElementById("pref-device-user");
+      if (prefDeviceUser) {
+        prefDeviceUser.addEventListener("change", (e) => {
+          const val = e.target.value;
+          this._saveDevicePrefs({ activeUserId: val });
+          if (val) {
+            this._activeUser = val;
+          } else {
+            this._activeUser = this._resolveAutoActiveUserId();
+          }
+          if (this._loadDevicePrefs().startupFilterAssignee === "__active__") {
+            this._filterAssignee = this._activeUser || "all";
+          }
+          this._render();
+          this._showToast(this.t("devicePrefsSavedToast"));
+        });
+      }
+
+      const prefDeviceFilterAssignee = root.getElementById("pref-device-filter-assignee");
+      if (prefDeviceFilterAssignee) {
+        prefDeviceFilterAssignee.addEventListener("change", (e) => {
+          const val = e.target.value;
+          this._saveDevicePrefs({ startupFilterAssignee: val });
+          this._filterAssignee = val === "__active__" ? (this._activeUser || "all") : val;
+          this._render();
+          this._showToast(this.t("devicePrefsSavedToast"));
         });
       }
 
