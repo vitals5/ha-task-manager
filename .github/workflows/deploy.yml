@@ -33,6 +33,7 @@ jobs:
 
       - name: Run Python unit tests
         run: |
+          python3 -m pip install --quiet pyyaml
           python3 -m unittest discover -s tests -v
 
       - name: Check JS syntax & run frontend PWA tests

@@ -22,6 +22,7 @@ jobs:
 
       - name: Run All Tests
         run: |
+          python3 -m pip install --quiet pyyaml
           python3 -m unittest discover -s tests -v
 
   validate-hacs:
