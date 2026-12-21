@@ -347,6 +347,29 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       langIt: "Italiano",
       langNl: "Nederlands",
       langPl: "Polski",
+      pwaPanelCardTitle: "Standalone App (iOS / Windows / Android)",
+      pwaPanelCardDesc: "Open the standalone PWA on taskmanager.vs-net.uk to install Task Manager right alongside the Home Assistant app on iPhone, iPad, Windows, and Android — no custom subdomain, manual CORS setup, or tokens required.",
+      pwaOpenStandaloneBtn: "Open in browser",
+      pwaCopyLinkBtn: "Copy link",
+      pwaShareLinkBtn: "Share",
+      pwaLinkCopiedToast: "PWA link copied to clipboard!",
+      pwaPanelInstallSteps: "Opens directly in your browser — sign in there and install via \"Install app\" (Windows Edge/Chrome) or \"Share → Add to Home Screen\" (iPhone/iPad Safari).",
+      pwaLocalFallbackLink: "Alternatively open directly on Home Assistant (/task-manager-app/)",
+      pwaUsingExternalUrlHint: "Automatically using your configured Home Assistant external HTTPS URL.",
+      pwaCompanionAppHint: "Tip in the Home Assistant app: if an in-app browser opens, tap the Safari/browser icon or copy the link directly into Safari or Chrome.",
+      pwaHttpsRequiredNotice: "Browsers require an HTTPS URL (e.g. Nabu Casa, Cloudflare Tunnel, or reverse proxy) to install a PWA.",
+      pwaConnectedTitle: "Connected to Home Assistant (Standalone App)",
+      pwaConnectedDesc: "You are signed in via your regular Home Assistant account (OAuth2). Tokens refresh silently in the background.",
+      pwaConnectedHost: "Server: {url}",
+      pwaSyncNow: "Sync now",
+      pwaSignOut: "Sign out",
+      pwaInstallTitle: "Install as App",
+      pwaInstallDesc: "Install Task Manager as a standalone app with its own icon and fullscreen window.",
+      pwaInstallBtn: "Install app",
+      pwaInstallIosHint: "On iPhone / iPad, tap Share in Safari and choose \"Add to Home Screen\".",
+      pwaInstallGenericHint: "Use the install icon in your browser's address bar (Edge / Chrome) to install Task Manager as an app.",
+      pwaCoexistHint: "Home Assistant already installed as a PWA? If the address-bar install icon is hidden, use the browser menu (Edge: ⋯ → Apps → \"Install this site as an app\"; Chrome: ⋮ → \"Cast, save, and share\" → \"Install page as app\").",
+      pwaRunningStandalone: "Running as an installed standalone app",
     },
     de: {
       appName: "Task Manager",
@@ -675,6 +698,29 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       langIt: "Italiano",
       langNl: "Nederlands",
       langPl: "Polski",
+      pwaPanelCardTitle: "Eigenständige App (iOS / Windows / Android)",
+      pwaPanelCardDesc: "Öffne die eigenständige PWA auf taskmanager.vs-net.uk — so lässt sich Task Manager konfliktfrei neben der Home-Assistant-App auf iPhone, iPad, Windows und Android installieren, ganz ohne eigene Subdomain, CORS-Konfiguration oder Tokens.",
+      pwaOpenStandaloneBtn: "Im Browser öffnen",
+      pwaCopyLinkBtn: "Link kopieren",
+      pwaShareLinkBtn: "Teilen",
+      pwaLinkCopiedToast: "PWA-Link in die Zwischenablage kopiert!",
+      pwaPanelInstallSteps: "Öffnet direkt im Browser — dort anmelden und über „App installieren“ (Windows Edge/Chrome) bzw. „Teilen → Zum Home-Bildschirm“ (iPhone/iPad Safari) als App ablegen.",
+      pwaLocalFallbackLink: "Alternativ direkt auf Home Assistant öffnen (/task-manager-app/)",
+      pwaUsingExternalUrlHint: "Es wird automatisch deine in Home Assistant hinterlegte externe HTTPS-URL verwendet.",
+      pwaCompanionAppHint: "Hinweis in der Home-Assistant-App: Falls sich ein In-App-Browser öffnet, tippe auf das Safari-/Browser-Symbol oder kopiere den Link direkt in Safari bzw. Chrome.",
+      pwaHttpsRequiredNotice: "Für die PWA-Installation verlangen Browser eine HTTPS-Adresse (z. B. Nabu Casa, Cloudflare Tunnel oder Reverse Proxy).",
+      pwaConnectedTitle: "Mit Home Assistant verbunden (Standalone-App)",
+      pwaConnectedDesc: "Du bist über deinen regulären Home-Assistant-Login (OAuth2) angemeldet. Tokens werden automatisch im Hintergrund erneuert.",
+      pwaConnectedHost: "Server: {url}",
+      pwaSyncNow: "Jetzt synchronisieren",
+      pwaSignOut: "Abmelden",
+      pwaInstallTitle: "Als App installieren",
+      pwaInstallDesc: "Installiere Task Manager als eigenständige App mit eigenem Icon im Vollbildfenster.",
+      pwaInstallBtn: "App installieren",
+      pwaInstallIosHint: "Auf iPhone / iPad in Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.",
+      pwaInstallGenericHint: "Nutze das Installieren-Icon in der Adressleiste deines Browsers (Edge / Chrome), um Task Manager als App zu installieren.",
+      pwaCoexistHint: "Home Assistant bereits als PWA installiert? Falls das Adressleisten-Icon fehlt, nutze das Browser-Menü (Edge: ⋯ → Apps → „Diese Website als App installieren“; Chrome: ⋮ → „Speichern und teilen“ → „Seite als App installieren“).",
+      pwaRunningStandalone: "Läuft als installierte Standalone-App",
     },
     fr: {
       appName: "Task Manager",
@@ -1003,6 +1049,29 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       actions: "Actions",
       expandActions: "Afficher les actions",
       collapseActions: "Masquer",
+      pwaPanelCardTitle: "Application autonome (iOS / Windows / Android)",
+      pwaPanelCardDesc: "Ouvrez la PWA autonome sur taskmanager.vs-net.uk pour installer Task Manager à côté de l’application Home Assistant sur iPhone, iPad, Windows et Android — sans sous-domaine personnalisé, configuration CORS ni jetons manuels.",
+      pwaOpenStandaloneBtn: "Ouvrir dans le navigateur",
+      pwaCopyLinkBtn: "Copier le lien",
+      pwaShareLinkBtn: "Partager",
+      pwaLinkCopiedToast: "Lien PWA copié dans le presse-papiers !",
+      pwaPanelInstallSteps: "S’ouvre directement dans votre navigateur — connectez-vous puis installez via « Installer l’application » (Edge/Chrome) ou « Partager → Sur l’écran d’accueil » (Safari iPhone/iPad).",
+      pwaLocalFallbackLink: "Ou ouvrir directement sur Home Assistant (/task-manager-app/)",
+      pwaUsingExternalUrlHint: "Utilise automatiquement votre URL HTTPS externe configurée dans Home Assistant.",
+      pwaCompanionAppHint: "Astuce dans l’application Home Assistant : si un navigateur intégré s’ouvre, appuyez sur l’icône Safari/navigateur ou copiez le lien dans Safari ou Chrome.",
+      pwaHttpsRequiredNotice: "Les navigateurs exigent une URL HTTPS (ex. Nabu Casa, Cloudflare Tunnel ou reverse proxy) pour installer une PWA.",
+      pwaConnectedTitle: "Connecté à Home Assistant (application autonome)",
+      pwaConnectedDesc: "Vous êtes connecté avec votre compte Home Assistant habituel (OAuth2). Les jetons se renouvellent automatiquement.",
+      pwaConnectedHost: "Serveur : {url}",
+      pwaSyncNow: "Synchroniser",
+      pwaSignOut: "Se déconnecter",
+      pwaInstallTitle: "Installer comme application",
+      pwaInstallDesc: "Installez Task Manager comme application autonome avec sa propre icône en plein écran.",
+      pwaInstallBtn: "Installer l’application",
+      pwaInstallIosHint: "Sur iPhone / iPad, appuyez sur Partager dans Safari puis sur « Sur l’écran d’accueil ».",
+      pwaInstallGenericHint: "Utilisez l’icône d’installation dans la barre d’adresse de votre navigateur (Edge / Chrome).",
+      pwaCoexistHint: "Home Assistant est déjà installé en PWA ? Utilisez le menu du navigateur (Edge : ⋯ → Applications → Installer ; Chrome : ⋮ → Installer la page en tant qu’application).",
+      pwaRunningStandalone: "Exécuté en tant qu’application autonome installée",
     },
     es: {
       appName: "Task Manager",
@@ -1331,6 +1400,29 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       actions: "Acciones",
       expandActions: "Mostrar acciones",
       collapseActions: "Ocultar",
+      pwaPanelCardTitle: "Aplicación independiente (iOS / Windows / Android)",
+      pwaPanelCardDesc: "Abre la PWA independiente en taskmanager.vs-net.uk para instalar Task Manager junto a la app de Home Assistant en iPhone, iPad, Windows y Android, sin subdominio propio, CORS manual ni tokens.",
+      pwaOpenStandaloneBtn: "Abrir en el navegador",
+      pwaCopyLinkBtn: "Copiar enlace",
+      pwaShareLinkBtn: "Compartir",
+      pwaLinkCopiedToast: "¡Enlace PWA copiado al portapapeles!",
+      pwaPanelInstallSteps: "Se abre directamente en tu navegador: inicia sesión e instala mediante «Instalar aplicación» (Edge/Chrome) o «Compartir → Añadir a pantalla de inicio» (Safari iPhone/iPad).",
+      pwaLocalFallbackLink: "O abrir directamente en Home Assistant (/task-manager-app/)",
+      pwaUsingExternalUrlHint: "Usando automáticamente la URL HTTPS externa configurada en Home Assistant.",
+      pwaCompanionAppHint: "Consejo en la app de Home Assistant: si se abre un navegador interno, pulsa el icono de Safari/navegador o copia el enlace en Safari o Chrome.",
+      pwaHttpsRequiredNotice: "Los navegadores requieren una URL HTTPS (p. ej., Nabu Casa, Cloudflare Tunnel o proxy inverso) para instalar una PWA.",
+      pwaConnectedTitle: "Conectado a Home Assistant (app independiente)",
+      pwaConnectedDesc: "Has iniciado sesión con tu cuenta habitual de Home Assistant (OAuth2). Los tokens se renuevan automáticamente.",
+      pwaConnectedHost: "Servidor: {url}",
+      pwaSyncNow: "Sincronizar",
+      pwaSignOut: "Cerrar sesión",
+      pwaInstallTitle: "Instalar como aplicación",
+      pwaInstallDesc: "Instala Task Manager como una aplicación independiente con su propio icono y pantalla completa.",
+      pwaInstallBtn: "Instalar aplicación",
+      pwaInstallIosHint: "En iPhone / iPad, toca Compartir en Safari y elige «Añadir a pantalla de inicio».",
+      pwaInstallGenericHint: "Usa el icono de instalación en la barra de direcciones del navegador (Edge / Chrome).",
+      pwaCoexistHint: "¿Home Assistant ya está instalado como PWA? Usa el menú del navegador (Edge: ⋯ → Aplicaciones → Instalar; Chrome: ⋮ → Instalar página como aplicación).",
+      pwaRunningStandalone: "Ejecutándose como aplicación independiente instalada",
     },
     it: {
       appName: "Task Manager",
@@ -1659,6 +1751,29 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       actions: "Azioni",
       expandActions: "Mostra azioni",
       collapseActions: "Nascondi",
+      pwaPanelCardTitle: "App autonoma (iOS / Windows / Android)",
+      pwaPanelCardDesc: "Apri la PWA autonoma su taskmanager.vs-net.uk per installare Task Manager accanto all’app di Home Assistant su iPhone, iPad, Windows e Android — senza sottodominio, CORS manuale o token.",
+      pwaOpenStandaloneBtn: "Apri nel browser",
+      pwaCopyLinkBtn: "Copia link",
+      pwaShareLinkBtn: "Condividi",
+      pwaLinkCopiedToast: "Link PWA copiato negli appunti!",
+      pwaPanelInstallSteps: "Si apre direttamente nel browser: accedi e installa tramite «Installa app» (Edge/Chrome) o «Condividi → Aggiungi a schermata Home» (Safari iPhone/iPad).",
+      pwaLocalFallbackLink: "Oppure apri direttamente su Home Assistant (/task-manager-app/)",
+      pwaUsingExternalUrlHint: "Utilizza automaticamente l’URL HTTPS esterno configurato in Home Assistant.",
+      pwaCompanionAppHint: "Suggerimento nell’app Home Assistant: se si apre un browser interno, tocca l’icona Safari/browser o copia il link in Safari o Chrome.",
+      pwaHttpsRequiredNotice: "I browser richiedono un URL HTTPS (es. Nabu Casa, Cloudflare Tunnel o reverse proxy) per installare una PWA.",
+      pwaConnectedTitle: "Connesso a Home Assistant (app autonoma)",
+      pwaConnectedDesc: "Sei connesso con il tuo normale account Home Assistant (OAuth2). I token si aggiornano automaticamente.",
+      pwaConnectedHost: "Server: {url}",
+      pwaSyncNow: "Sincronizza",
+      pwaSignOut: "Disconnetti",
+      pwaInstallTitle: "Installa come app",
+      pwaInstallDesc: "Installa Task Manager come app autonoma con la propria icona e finestra a schermo intero.",
+      pwaInstallBtn: "Installa app",
+      pwaInstallIosHint: "Su iPhone / iPad, tocca Condividi in Safari e scegli «Aggiungi a schermata Home».",
+      pwaInstallGenericHint: "Usa l’icona di installazione nella barra degli indirizzi del browser (Edge / Chrome).",
+      pwaCoexistHint: "Home Assistant già installato come PWA? Usa il menu del browser (Edge: ⋯ → App → Installa; Chrome: ⋮ → Installa pagina come app).",
+      pwaRunningStandalone: "In esecuzione come app autonoma installata",
     },
     nl: {
       appName: "Task Manager",
@@ -1987,6 +2102,29 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       actions: "Acties",
       expandActions: "Acties tonen",
       collapseActions: "Verbergen",
+      pwaPanelCardTitle: "Zelfstandige app (iOS / Windows / Android)",
+      pwaPanelCardDesc: "Open de zelfstandige PWA op taskmanager.vs-net.uk om Task Manager naast de Home Assistant-app op iPhone, iPad, Windows en Android te installeren — zonder eigen subdomein, CORS-instellingen of tokens.",
+      pwaOpenStandaloneBtn: "Openen in browser",
+      pwaCopyLinkBtn: "Link kopiëren",
+      pwaShareLinkBtn: "Delen",
+      pwaLinkCopiedToast: "PWA-link gekopieerd naar klembord!",
+      pwaPanelInstallSteps: "Opent direct in je browser — meld je daar aan en installeer via ‘App installeren’ (Edge/Chrome) of ‘Deel → Zet op beginscherm’ (Safari iPhone/iPad).",
+      pwaLocalFallbackLink: "Of open direct op Home Assistant (/task-manager-app/)",
+      pwaUsingExternalUrlHint: "Gebruikt automatisch je ingestelde externe HTTPS-URL van Home Assistant.",
+      pwaCompanionAppHint: "Tip in de Home Assistant-app: als een in-app browser opent, tik op het Safari-/browsericoon of kopieer de link naar Safari of Chrome.",
+      pwaHttpsRequiredNotice: "Browsers vereisen een HTTPS-URL (bijv. Nabu Casa, Cloudflare Tunnel of reverse proxy) om een PWA te installeren.",
+      pwaConnectedTitle: "Verbonden met Home Assistant (zelfstandige app)",
+      pwaConnectedDesc: "Je bent aangemeld met je reguliere Home Assistant-account (OAuth2). Tokens worden automatisch op de achtergrond vernieuwd.",
+      pwaConnectedHost: "Server: {url}",
+      pwaSyncNow: "Nu synchroniseren",
+      pwaSignOut: "Afmelden",
+      pwaInstallTitle: "Installeren als app",
+      pwaInstallDesc: "Installeer Task Manager als zelfstandige app met eigen icoon en volledig scherm.",
+      pwaInstallBtn: "App installeren",
+      pwaInstallIosHint: "Tik op iPhone / iPad in Safari op Deel en kies ‘Zet op beginscherm’.",
+      pwaInstallGenericHint: "Gebruik het installatie-icoon in de adresbalk van je browser (Edge / Chrome).",
+      pwaCoexistHint: "Home Assistant al geïnstalleerd als PWA? Gebruik het browsermenu (Edge: ⋯ → Apps → Installeren; Chrome: ⋮ → Pagina installeren als app).",
+      pwaRunningStandalone: "Draait als geïnstalleerde zelfstandige app",
     },
     pl: {
       appName: "Task Manager",
@@ -2315,6 +2453,29 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       actions: "Akcje",
       expandActions: "Pokaż akcje",
       collapseActions: "Ukryj",
+      pwaPanelCardTitle: "Samodzielna aplikacja (iOS / Windows / Android)",
+      pwaPanelCardDesc: "Otwórz samodzielną aplikację PWA na taskmanager.vs-net.uk, aby zainstalować Task Manager obok aplikacji Home Assistant na iPhone, iPad, Windows i Android — bez własnej subdomeny, CORS ani tokenów.",
+      pwaOpenStandaloneBtn: "Otwórz w przeglądarce",
+      pwaCopyLinkBtn: "Kopiuj link",
+      pwaShareLinkBtn: "Udostępnij",
+      pwaLinkCopiedToast: "Link PWA skopiowany do schowka!",
+      pwaPanelInstallSteps: "Otwiera się bezpośrednio w przeglądarce — zaloguj się i zainstaluj przez „Zainstaluj aplikację” (Edge/Chrome) lub „Udostępnij → Dodaj do ekranu głównego” (Safari iPhone/iPad).",
+      pwaLocalFallbackLink: "Lub otwórz bezpośrednio w Home Assistant (/task-manager-app/)",
+      pwaUsingExternalUrlHint: "Automatycznie używany jest skonfigurowany zewnętrzny adres HTTPS Home Assistant.",
+      pwaCompanionAppHint: "Wskazówka w aplikacji Home Assistant: jeśli otworzy się wewnętrzna przeglądarka, dotknij ikony Safari/przeglądarki lub skopiuj link do Safari/Chrome.",
+      pwaHttpsRequiredNotice: "Przeglądarki wymagają adresu HTTPS (np. Nabu Casa, Cloudflare Tunnel lub reverse proxy) do instalacji PWA.",
+      pwaConnectedTitle: "Połączono z Home Assistant (aplikacja samodzielna)",
+      pwaConnectedDesc: "Jesteś zalogowany za pomocą zwykłego konta Home Assistant (OAuth2). Tokeny odświeżają się automatycznie w tle.",
+      pwaConnectedHost: "Serwer: {url}",
+      pwaSyncNow: "Synchronizuj",
+      pwaSignOut: "Wyloguj",
+      pwaInstallTitle: "Zainstaluj jako aplikację",
+      pwaInstallDesc: "Zainstaluj Task Manager jako samodzielną aplikację z własną ikoną i pełnym ekranem.",
+      pwaInstallBtn: "Zainstaluj aplikację",
+      pwaInstallIosHint: "Na iPhone / iPad dotknij Udostępnij w Safari i wybierz „Dodaj do ekranu głównego”.",
+      pwaInstallGenericHint: "Użyj ikony instalacji w pasku adresu przeglądarki (Edge / Chrome).",
+      pwaCoexistHint: "Home Assistant jest już zainstalowany jako PWA? Użyj menu przeglądarki (Edge: ⋯ → Aplikacje → Zainstaluj; Chrome: ⋮ → Zainstaluj stronę jako aplikację).",
+      pwaRunningStandalone: "Działa jako zainstalowana samodzielna aplikacja",
     },
   };
 
@@ -2352,6 +2513,18 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
       this._justCompletedTaskId = null;
       this._pendingTaskActions = new Set();
       this._expandedTaskId = null;
+      this._pwaContext = null;
+    }
+
+    get pwaContext() {
+      return this._pwaContext;
+    }
+
+    set pwaContext(ctx) {
+      this._pwaContext = ctx || null;
+      if (this._currentTab === "settings" && !this._modalState && this.shadowRoot) {
+        this._render();
+      }
     }
 
     connectedCallback() {
@@ -2378,6 +2551,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
     }
 
     _isSidebarHidden() {
+      if (this.hasAttribute("standalone-pwa")) return false;
       if (!this._hass) return true;
       if (window.innerWidth < 870) {
         return true;
@@ -2566,6 +2740,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
           await this._handleUrlParameters();
         }
       } catch (err) {
+        if (err && err.name === "HAOAuthExpiredError") return;
         console.error("Task Manager: Failed to load data", err);
       }
     }
@@ -2588,6 +2763,7 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
         }
         return res;
       } catch (err) {
+        if (err && err.name === "HAOAuthExpiredError") return;
         console.error(`Task Manager: Error calling ${type}`, err);
         alert(`Error: ${err.message || err}`);
         await this._fetchData();
@@ -2787,6 +2963,12 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
     }
 
     _getQrTargetUrl(item, itemType = "task") {
+      if (this._pwaContext && this._pwaContext.haBaseUrl) {
+        const haOrigin = String(this._pwaContext.haBaseUrl).replace(/\/+$/, "");
+        return itemType === "thing"
+          ? `${haOrigin}/task-manager?thing_id=${item.id}`
+          : `${haOrigin}/task-manager?action=complete&task_id=${item.id}`;
+      }
       const origin = window.location.origin;
       let basePath = window.location.pathname || "/task-manager";
       if (!basePath.endsWith("task-manager") && !basePath.endsWith("task-manager/")) {
@@ -3604,6 +3786,14 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
             .menu-btn {
               display: inline-flex !important;
             }
+          }
+
+          :host([standalone-pwa]) .menu-btn {
+            display: none !important;
+          }
+
+          :host([standalone-pwa]) .header {
+            padding-top: max(14px, env(safe-area-inset-top));
           }
 
           .brand {
@@ -4700,6 +4890,10 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
               flex-wrap: wrap;
               padding: 10px 14px;
               gap: 8px;
+            }
+
+            :host([standalone-pwa]) .header {
+              padding-top: max(10px, env(safe-area-inset-top));
             }
 
             .header-left {
@@ -5937,12 +6131,146 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
     }
 
     // ================= VIEW: SETTINGS =================
+    _isHACompanionApp() {
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.userAgent === "string" && /Home Assistant/i.test(navigator.userAgent)) {
+          return true;
+        }
+        const hasBridge = (w) => Boolean(w && (w.externalApp || w.externalAppV2 || w.webkit?.messageHandlers?.externalBus));
+        if (hasBridge(window)) return true;
+        if (window.parent && window.parent !== window && hasBridge(window.parent)) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    _resolvePwaInstallInfo() {
+      const isSecure = (origin) => /^https:\/\//i.test(origin) || /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(origin);
+      const current = String(window.location.origin || "").trim().replace(/\/+$/, "");
+      const external = String((this._hass && this._hass.config && this._hass.config.external_url) || "").trim().replace(/\/+$/, "");
+      if (current && isSecure(current)) {
+        return { origin: current, url: `${current}/task-manager-app/`, isHttps: true, usedExternalUrl: false };
+      }
+      if (external && isSecure(external)) {
+        return { origin: external, url: `${external}/task-manager-app/`, isHttps: true, usedExternalUrl: true };
+      }
+      return { origin: current, url: current ? `${current}/task-manager-app/` : "/task-manager-app/", isHttps: false, usedExternalUrl: false };
+    }
+
+    _buildHostedPwaUrl(haOrigin) {
+      const base = "https://taskmanager.vs-net.uk/";
+      const cleanHa = String(haOrigin || "").trim().replace(/\/+$/, "");
+      return cleanHa ? `${base}?ha=${encodeURIComponent(cleanHa)}` : base;
+    }
+
+    _renderPwaSettingsCard() {
+      const ctx = this._pwaContext;
+      if (ctx) {
+        const isSameOrigin = ctx.mode === "same_origin";
+        const canInstall = Boolean(ctx.canPromptInstall) && !ctx.isStandalone;
+        return `
+          <!-- Standalone PWA Connection & Install -->
+          <div style="background:var(--card-background-color, #ffffff); border-radius:14px; border:1px solid var(--ha-card-border-color, var(--divider-color, rgba(127,127,127,0.2))); padding:20px; display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; padding:14px; border-radius:12px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3);">
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:700; font-size:14px; margin-bottom:4px;">✅ ${this.t("pwaConnectedTitle")}</div>
+                <div style="font-size:12.5px; color:var(--secondary-text-color, #64748b); line-height:1.45;">${this.t("pwaConnectedDesc")}</div>
+                ${ctx.haBaseUrl ? `<div style="margin-top:6px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; word-break:break-all; color:var(--primary-text-color, inherit);">${this._escape(this.t("pwaConnectedHost", { url: ctx.haBaseUrl }))}</div>` : ""}
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-secondary" id="btn-pwa-sync">🔄 ${this.t("pwaSyncNow")}</button>
+                <button class="btn btn-secondary" style="color:var(--error-color, #ef4444);" id="btn-pwa-signout">🚪 ${this.t("pwaSignOut")}</button>
+              </div>
+            </div>
+
+            <div style="padding:14px; border-radius:12px; background:var(--secondary-background-color, rgba(127,127,127,0.08)); border:1px solid var(--ha-card-border-color, var(--divider-color, rgba(127,127,127,0.15)));">
+              <div style="font-weight:700; font-size:14px; margin-bottom:4px;">📱 ${this.t("pwaInstallTitle")}</div>
+              ${ctx.isStandalone ? `
+                <div style="font-size:12.5px; color:#10b981; font-weight:600;">✓ ${this.t("pwaRunningStandalone")}</div>
+              ` : `
+                <div style="font-size:12.5px; color:var(--secondary-text-color, #64748b); line-height:1.45; margin-bottom:10px;">${this.t("pwaInstallDesc")}</div>
+                ${canInstall ? `
+                  <button class="btn btn-primary" id="btn-pwa-install">⬇️ ${this.t("pwaInstallBtn")}</button>
+                ` : `
+                  <div style="font-size:12px; color:var(--secondary-text-color, #64748b); line-height:1.45;">
+                    ${ctx.isIos ? this.t("pwaInstallIosHint") : this.t("pwaInstallGenericHint")}
+                  </div>
+                `}
+                ${isSameOrigin && !ctx.isIos ? `
+                  <div style="margin-top:8px; font-size:11.5px; color:var(--secondary-text-color, #64748b); line-height:1.45; opacity:0.9;">
+                    ${this.t("pwaCoexistHint")}
+                  </div>
+                ` : ""}
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      const info = this._resolvePwaInstallInfo();
+      const hostedPwaUrl = this._buildHostedPwaUrl(info.origin);
+      const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+      const inCompanionApp = this._isHACompanionApp();
+
+      return `
+        <!-- Standalone PWA Launch Card -->
+        <div style="background:var(--card-background-color, #ffffff); border-radius:14px; border:1px solid var(--ha-card-border-color, var(--divider-color, rgba(127,127,127,0.2))); padding:20px; display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <h3 style="margin:0 0 4px 0; font-size:16px;">📱 ${this.t("pwaPanelCardTitle")}</h3>
+            <p style="margin:0; font-size:12.5px; color:var(--secondary-text-color, #64748b); line-height:1.45;">${this.t("pwaPanelCardDesc")}</p>
+          </div>
+
+          <a href="${this._escape(hostedPwaUrl)}" target="_blank" rel="noopener noreferrer" style="display:block; padding:10px 12px; border-radius:10px; border:1px solid var(--ha-card-border-color, var(--divider-color, rgba(127,127,127,0.2))); background:var(--secondary-background-color, rgba(127,127,127,0.08)); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; word-break:break-all; color:var(--primary-color, #2563eb); text-decoration:none;">
+            ${this._escape(hostedPwaUrl)}
+          </a>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="${this._escape(hostedPwaUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none;">
+              ↗️ ${this.t("pwaOpenStandaloneBtn")}
+            </a>
+            <button class="btn btn-secondary" id="btn-copy-pwa-url" data-url="${this._escape(hostedPwaUrl)}">
+              📋 ${this.t("pwaCopyLinkBtn")}
+            </button>
+            ${canShare ? `
+              <button class="btn btn-secondary" id="btn-share-pwa-url" data-url="${this._escape(hostedPwaUrl)}">
+                🔗 ${this.t("pwaShareLinkBtn")}
+              </button>
+            ` : ""}
+          </div>
+
+          <div style="font-size:12px; color:var(--secondary-text-color, #64748b); line-height:1.45;">
+            ${this.t("pwaPanelInstallSteps")}
+          </div>
+
+          <a href="${this._escape(info.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px; color:var(--secondary-text-color, #64748b); text-decoration:underline; align-self:flex-start;">
+            ${this.t("pwaLocalFallbackLink")}
+          </a>
+
+          ${info.usedExternalUrl ? `
+            <div style="font-size:11.5px; color:#10b981;">${this.t("pwaUsingExternalUrlHint")}</div>
+          ` : ""}
+
+          ${inCompanionApp ? `
+            <div style="padding:10px 12px; border-radius:10px; background:rgba(14,165,233,0.1); border:1px solid rgba(14,165,233,0.3); font-size:12px; line-height:1.45;">
+              ${this.t("pwaCompanionAppHint")}
+            </div>
+          ` : ""}
+
+          ${!info.isHttps ? `
+            <div style="padding:10px 12px; border-radius:10px; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:#b45309; font-size:12px; line-height:1.45;">
+              ⚠️ ${this.t("pwaHttpsRequiredNotice")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
     _renderSettingsView() {
       const s = this._data.settings || {};
       const isGamification = s.gamification_enabled !== false;
 
       return `
         <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+          ${this._renderPwaSettingsCard()}
           <!-- Members Management -->
           <div style="background:var(--card-background-color, #ffffff); border-radius:14px; border:1px solid var(--ha-card-border-color, var(--divider-color, rgba(127,127,127,0.2))); padding:20px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -7788,6 +8116,56 @@ function QR8bitByte(t){this.mode=QRMode.MODE_8BIT_BYTE,this.data=t,this.parsedDa
           };
           await this._callWS("task_manager/update_settings", { settings: newPrefs });
           alert(this.t("prefSaved"));
+        });
+      }
+
+      // Standalone PWA buttons
+      const btnCopyPwa = root.getElementById("btn-copy-pwa-url");
+      if (btnCopyPwa) {
+        btnCopyPwa.addEventListener("click", async () => {
+          const url = btnCopyPwa.getAttribute("data-url") || "";
+          if (!url) return;
+          const ok = await this._copyToClipboard(url);
+          if (ok) this._showToast(this.t("pwaLinkCopiedToast"));
+        });
+      }
+
+      const btnSharePwa = root.getElementById("btn-share-pwa-url");
+      if (btnSharePwa) {
+        btnSharePwa.addEventListener("click", () => {
+          const url = btnSharePwa.getAttribute("data-url") || "";
+          if (url && typeof navigator !== "undefined" && typeof navigator.share === "function") {
+            navigator.share({ title: this.t("appName"), url }).catch(() => undefined);
+          }
+        });
+      }
+
+      const btnPwaInstall = root.getElementById("btn-pwa-install");
+      if (btnPwaInstall) {
+        btnPwaInstall.addEventListener("click", () => {
+          if (this._pwaContext && typeof this._pwaContext.promptInstall === "function") {
+            this._pwaContext.promptInstall();
+          }
+        });
+      }
+
+      const btnPwaSync = root.getElementById("btn-pwa-sync");
+      if (btnPwaSync) {
+        btnPwaSync.addEventListener("click", async () => {
+          if (this._pwaContext && typeof this._pwaContext.syncNow === "function") {
+            await this._pwaContext.syncNow();
+          } else {
+            await this._fetchData();
+          }
+        });
+      }
+
+      const btnPwaSignOut = root.getElementById("btn-pwa-signout");
+      if (btnPwaSignOut) {
+        btnPwaSignOut.addEventListener("click", async () => {
+          if (this._pwaContext && typeof this._pwaContext.logoutOAuth === "function") {
+            await this._pwaContext.logoutOAuth();
+          }
         });
       }
 

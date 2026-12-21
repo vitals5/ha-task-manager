@@ -9,6 +9,14 @@ PLATFORMS = ["binary_sensor", "button", "calendar", "sensor", "todo"]
 URL_BASE = "/task_manager_ui"
 FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "frontend")
 
+PWA_URL_PATH = "/task-manager-app"
+PWA_OAUTH_TOKEN_PATH = f"{PWA_URL_PATH}/oauth/token"
+OFFICIAL_PWA_ORIGINS: tuple[str, ...] = (
+    "https://taskmanager.vs-net.uk",
+    "https://vitals5.github.io",
+)
+PWA_DIR = os.path.join(FRONTEND_DIR, "pwa")
+
 STORAGE_VERSION = 1
 STORAGE_KEY = "task_manager_data"
 

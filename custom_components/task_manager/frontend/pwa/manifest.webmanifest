@@ -1,0 +1,33 @@
+{
+  "id": "/task-manager-app/",
+  "name": "Task Manager",
+  "short_name": "Task Manager",
+  "description": "Household task, chore, maintenance, meter reading, and spare parts manager for Home Assistant.",
+  "start_url": "/task-manager-app/",
+  "scope": "/task-manager-app/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "theme_color": "#2563eb",
+  "background_color": "#f8fafc",
+  "icons": [
+    {
+      "src": "pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

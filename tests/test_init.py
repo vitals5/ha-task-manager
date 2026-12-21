@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import types
 import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -41,7 +42,18 @@ sys.modules.setdefault("homeassistant.helpers.dispatcher", MagicMock())
 panel_custom_mock = MagicMock()
 panel_custom_mock.async_register_panel = AsyncMock()
 sys.modules.setdefault("homeassistant.components.panel_custom", panel_custom_mock)
-sys.modules.setdefault("homeassistant.components.http", MagicMock())
+ha_http_mock = types.ModuleType("homeassistant.components.http")
+class _FakeHomeAssistantView:
+    pass
+class _FakeStaticPathConfig:
+    def __init__(self, url_path, path, cache_headers=True):
+        self.url_path = url_path
+        self.path = path
+        self.cache_headers = cache_headers
+ha_http_mock.HomeAssistantView = _FakeHomeAssistantView
+ha_http_mock.StaticPathConfig = _FakeStaticPathConfig
+sys.modules["homeassistant.components.http"] = ha_http_mock
+sys.modules["homeassistant.components"].http = ha_http_mock
 ws_api_mock = MagicMock()
 ws_registered_handlers = {}
 def mock_ws_register_cmd(hass, handler):
@@ -95,8 +107,10 @@ class TestTaskManagerInit(unittest.IsolatedAsyncioTestCase):
         hass.config_entries.async_unload_platforms = AsyncMock(return_value=True)
         hass.bus = MagicMock()
         hass.bus.async_listen = MagicMock(return_value=MagicMock())
+        registered_views = []
         hass.http = MagicMock()
         hass.http.async_register_static_paths = AsyncMock(return_value=None)
+        hass.http.register_view = MagicMock(side_effect=lambda v: registered_views.append(v.url))
 
         entry = MagicMock()
         entry.entry_id = "test_entry_123"
@@ -119,6 +133,15 @@ class TestTaskManagerInit(unittest.IsolatedAsyncioTestCase):
                     self.assertIn("task_manager", hass.data)
                     self.assertIn("test_entry_123", hass.data["task_manager"])
                     self.assertTrue(hass.data.get("task_manager_card_registered"))
+                    self.assertEqual(
+                        registered_views,
+                        [
+                            "/task-manager-app/oauth/token",
+                            "/task-manager-app",
+                            "/task-manager-app/",
+                            "/task-manager-app/{filename:.*}",
+                        ],
+                    )
                     # Allow async_create_task to complete
                     await asyncio.sleep(0.01)
                     resources_mock.async_create_item.assert_called_once()

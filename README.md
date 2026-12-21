@@ -37,6 +37,7 @@ The entire workflow is managed within an integrated, mobile- and tablet-friendly
 ## ✨ Standout Features
 
 - 📱 **Dedicated Sidebar Panel**: Fully responsive desktop, tablet, and mobile interface with native Home Assistant Dark/Light mode support.
+- 📲 **Standalone PWA (iOS, iPadOS, Windows & Android)**: Zero-config installable app at `https://taskmanager.vs-net.uk/` (plus local Home Assistant fallback at `/task-manager-app/`) using native WebSocket + OAuth2 token proxy — no custom subdomain, manual CORS setup, or access tokens required.
 - 📊 **Lovelace Dashboard Card**: Custom card (`custom:task-manager-card`) with visual GUI editor, auto-registered without manual YAML resource setup.
 - 🚗 **Continuous Counters & Odometer Mode**: Track car mileage (e.g. maintenance every 30,000 km or 24 months), operating hours, or cumulative energy/water meters.
 - ⚡ **External Entity Linkage & Conditional Due Dates**: Link Things directly to numeric sensors (`sensor.*`). When a threshold is met, the linked chore automatically becomes due today!
@@ -49,6 +50,21 @@ The entire workflow is managed within an integrated, mobile- and tablet-friendly
 - 🔗 **External Todo Sync**: Bi-directional sync with Google Tasks, Todoist, CalDAV/Nextcloud, Local To-do, Bring!, Shopping List, or any `todo.*` entity.
 - 🤖 **Deep Home Assistant Integration**: Native `todo` and `calendar` platforms, sensors, binary sensors, button entities, events, services, and ready-to-use notification blueprints.
 - 🌐 **Multilingual (7 Languages)**: Complete localization in English, German (Deutsch), French (Français), Spanish (Español), Italian (Italiano), Dutch (Nederlands), and Polish (Polski) across the Home Assistant backend, frontend sidebar panel, Lovelace card, and visual card editor.
+
+---
+
+## 📱 Standalone PWA (iOS, iPadOS, Windows & Android)
+
+Task Manager includes a zero-config standalone Progressive Web App (PWA) deployed to:
+
+```text
+https://taskmanager.vs-net.uk/
+```
+
+- **Installs cleanly alongside Home Assistant:** Because `taskmanager.vs-net.uk` runs on its own origin, **Windows (Edge / Chrome)**, **iOS / iPadOS (Safari)**, **macOS**, and **Android** install Task Manager as a completely separate fullscreen app even when Home Assistant is already installed as a PWA.
+- **No manual CORS or access tokens:** All Task Manager traffic runs over Home Assistant's native WebSocket (`/api/websocket`, not restricted by browser CORS). Standard OAuth2 sign-in (including 2FA / passkeys) exchanges and refreshes tokens through the integration's built-in `/task-manager-app/oauth/token` endpoint with CORS pre-configured exclusively for the official PWA origins (`https://taskmanager.vs-net.uk` and `https://vitals5.github.io`).
+- **One-click launch from Home Assistant:** Open **Task Manager → Settings** in the Home Assistant sidebar and click **Open in browser** (or copy/share the pre-filled `https://taskmanager.vs-net.uk/?ha=https%3A%2F%2F<your-ha-host>` link).
+- **Local fallback:** The same app is also served directly from your Home Assistant instance at `https://<your-ha-host>/task-manager-app/` if you prefer strictly same-origin access.
 
 ---
 
